@@ -1,0 +1,83 @@
+:root {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #fdfcfb;
+  --color-background-tertiary: #f1f3f5;
+  --color-background-info: #fff7ed;
+  --color-primary: #FF7B00;
+  --color-secondary: #000000;
+  --color-accent: #E69D23;
+  --color-text-primary: #000000;
+  --color-text-secondary: #4D4D4D;
+  --color-border-primary: #dee2e6;
+  --color-border-secondary: #ced4da;
+  --color-border-tertiary: #e9ecef;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --transition-speed: 0.3s;
+}
+
+[data-theme="dark"] {
+  --color-background-primary: #121212;
+  --color-background-secondary: #1e1e1e;
+  --color-background-tertiary: #2d2d2d;
+  --color-background-info: #3d2b1f;
+  --color-primary: #FF9839;
+  --color-secondary: #ffffff;
+  --color-text-primary: #e0e0e0;
+  --color-text-secondary: #a0a0a0;
+  --color-border-primary: #404040;
+  --color-border-secondary: #333333;
+  --color-border-tertiary: #2a2a2a;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+* {
+  transition: background-color var(--transition-speed), border-color var(--transition-speed), color var(--transition-speed);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Utilities */
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 20px;
+  }
+  .controls-row {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .controls-row > * {
+    width: 100%;
+  }
+}
